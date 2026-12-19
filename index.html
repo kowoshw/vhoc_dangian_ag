@@ -65,7 +65,7 @@ html{scroll-padding-top:72px}.hero{padding-top:92px}
 #
 #
 <style>.performance-showcase{position:relative;min-height:380px;margin:14px 0 28px}
-.performance-showcase .performance-copy{position:relative;z-index:1;width:100%;box-sizing:border-box;min-height:270px;margin:0;padding-right:22px}
+.performance-showcase .performance-copy{position:relative;z-index:1;width:100%;box-sizing:border-box;min-height:0;margin:0;padding-right:22px}
 .performance-showcase .performance-copy ul{max-width:56%}
 .stack-gallery{position:absolute;z-index:2;right:0;top:25%;transform:translateY(-50%);width:45%;height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:visible}
 #folk-stack{flex:none}
@@ -86,8 +86,8 @@ html{scroll-padding-top:72px}.hero{padding-top:92px}
 #folk-cap .reel{display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.22,1,.36,1)}#folk-cap .reel span{height:1em}
 #folk-cap .sl{opacity:.6}
 @keyframes folk-stack-tt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#folk-cap .ttl{animation:none}#folk-cap .reel{transition:none}}#folk-cap{order:-1;position:relative;z-index:5;display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;min-width:150px;max-width:92%;padding:8px 14px;border:1.5px solid var(--gold);border-radius:7px;background:rgba(35,23,17,.94);box-shadow:0 4px 12px rgba(0,0,0,.3);color:var(--gold)}
-#folk-stack{order:1}
+@media (prefers-reduced-motion:reduce){#folk-cap .ttl{animation:none}#folk-cap .reel{transition:none}}#folk-cap{order:1;position:relative;z-index:5;display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;min-width:150px;max-width:92%;padding:8px 14px;border:1.5px solid var(--gold);border-radius:7px;background:rgba(35,23,17,.94);box-shadow:0 4px 12px rgba(0,0,0,.3);color:var(--gold)}
+#folk-stack{order:0}
 #folk-cap .ttl{font-size:18px;line-height:1.2}
 #folk-cap .cnt{white-space:nowrap;gap:4px;font-size:13px;opacity:.82}
 #folk-cap .d{position:relative;display:inline-block;width:.62em;height:1em;overflow:hidden;vertical-align:top}

@@ -317,8 +317,8 @@ function stopWheel(){
 }
 $("#ws").onclick=()=>{
   if(mode==="next"){$("#wheel").classList.remove("on");afterWheel();return}
-  if(spinning)return;
-  spinning=true;lastWheelTime=0;wheelSeconds=30;$("#ws").textContent="Đang quay";$("#ws").disabled=true;
+  if(spinning){stopWheel();return}
+  spinning=true;lastWheelTime=0;wheelSeconds=30;$("#ws").textContent="Dừng";$("#ws").disabled=false;
   $("#wheelTimer").textContent="Còn 30 giây";wheelFrame=requestAnimationFrame(spinWheelFrame);
   wheelCountdownHandle=setInterval(()=>{
     wheelSeconds--;

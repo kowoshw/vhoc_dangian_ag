@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cb{transform:rotateY(180deg);background:#fff;border-radius:6px 0 0 6px;box-shadow:0 20px 50px #000a}
 .sheet{position:absolute;inset:0;transform:translateZ(2px);display:flex;flex-direction:column;padding:clamp(14px,3.5vh,38px) clamp(26px,7%,90px);opacity:0;pointer-events:none;transition:opacity .45s .8s}
 .open .sheet{opacity:1;pointer-events:auto}
-.closing .sheet{opacity:0;pointer-events:none;transition:opacity .16s ease}#stage.closing .cover{transition-duration:.22s}
+.closing .sheet{opacity:0;pointer-events:none;transition:opacity .16s ease}#stage.closing .cover{transition-duration:.3s;transition-timing-function:ease-in-out}
 .qa{flex:0 0 38%;display:flex;flex-direction:column;justify-content:center;text-align:center}
 .aa{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:auto}
 .gut{position:absolute;top:0;bottom:0;left:50%;width:14.2%;transform:translateZ(3px);background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAAICAYAAAB+gPSuAAAAYUlEQVR4nO3SSw6AIBRD0eqq3P/GcCwCRYLp5J4JnzwekPSQdEkqeuqty2BvNLq9lflMT/cGd09rdH+ta2bnrbWrd2dXav48/3Lubgh8QQARRQARRQARRQARRQARRQARdQPrPzgQoG3GfwAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat;pointer-events:none;opacity:0;transition:opacity .45s .8s}
@@ -214,14 +214,14 @@ $("#close").onclick=()=>{
   st.classList.remove("open");
   setTimeout(()=>{
     w.classList.remove("dim");
-    st.style.transition="transform .28s cubic-bezier(.55,0,.85,.35),opacity .16s ease";
+    st.style.transition="transform .42s cubic-bezier(.4,0,.2,1),opacity .28s ease-out";
     st.style.transform=back;st.style.opacity="0";
     setTimeout(()=>{
       st.style.opacity="";st.classList.remove("closing");w.classList.remove("on");bk.style.visibility="";bk.classList.add("used");
       busy=false;D++;
       if(D==4)endRound();else draw();
-    },300);
-  },220);
+    },440);
+  },300);
 };
 function banner(h,html,label,fn){$("#bh").textContent=h;$("#bb").innerHTML=html;$("#bg").textContent=label;$("#bg").onclick=()=>{$("#banner").classList.remove("on");fn()};$("#banner").classList.add("on")}
 function endRound(){draw();banner(`Hết vòng ${R+1}`,"<p>Các đội đấu giá món quà bí ẩn. Đấu giá xong thì quay để biết quà.</p>","Quay quà bí ẩn",openWheel)}

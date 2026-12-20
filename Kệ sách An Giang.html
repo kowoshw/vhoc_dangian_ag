@@ -214,14 +214,14 @@ $("#close").onclick=()=>{
   st.classList.remove("open");
   setTimeout(()=>{
     w.classList.remove("dim");
-    st.style.transition="transform .42s cubic-bezier(.55,0,.85,.35)";
-    st.style.transform=back;
+    st.style.transition="transform .28s cubic-bezier(.55,0,.85,.35),opacity .16s ease";
+    st.style.transform=back;st.style.opacity="0";
     setTimeout(()=>{
-      st.classList.remove("closing");w.classList.remove("on");bk.style.visibility="";bk.classList.add("used");
+      st.style.opacity="";st.classList.remove("closing");w.classList.remove("on");bk.style.visibility="";bk.classList.add("used");
       busy=false;D++;
       if(D==4)endRound();else draw();
-    },440);
-  },230);
+    },300);
+  },220);
 };
 function banner(h,html,label,fn){$("#bh").textContent=h;$("#bb").innerHTML=html;$("#bg").textContent=label;$("#bg").onclick=()=>{$("#banner").classList.remove("on");fn()};$("#banner").classList.add("on")}
 function endRound(){draw();banner(`Hết vòng ${R+1}`,"<p>Các đội đấu giá món quà bí ẩn. Đấu giá xong thì quay để biết quà.</p>","Quay quà bí ẩn",openWheel)}

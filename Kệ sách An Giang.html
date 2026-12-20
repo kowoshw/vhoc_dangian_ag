@@ -281,7 +281,7 @@ function spinWheelFrame(now){
   if(!spinning)return;
   if(!lastWheelTime)lastWheelTime=now;
   const elapsed=Math.min((now-lastWheelTime)/1000,.05);lastWheelTime=now;
-  wheelAngle=(wheelAngle+240*elapsed)%360;
+  wheelAngle=(wheelAngle+1200*elapsed)%360;
   const c=$("#wc");c.style.transform=`rotate(${wheelAngle}deg)`;
   const slice=wheelSliceAt(wheelAngle);
   if(slice!==lastWheelSlice){if(lastWheelSlice>=0)snd("tick");lastWheelSlice=slice}

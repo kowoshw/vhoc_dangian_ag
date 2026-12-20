@@ -26,6 +26,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 #top{position:relative;z-index:2;padding:12px 10px 0}
 #hud{margin:0;display:flex;justify-content:center;font-weight:400}
 #hud span{display:block;border:solid transparent;border-width:20px 30px;border-image:var(--khung) 90 fill/20px 30px stretch;padding:0 6px;font:400 clamp(22px,5vw,32px)/1.2 "Instrument Serif",Georgia,serif;color:var(--gold)}
+#quickTimer{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:12;display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--gold);border-radius:12px;background:rgba(37,23,16,.94);color:var(--gold);box-shadow:0 5px 18px #0006;backdrop-filter:blur(6px)}
+#quickTimerDisplay{min-width:56px;text-align:center;font:600 21px/1 "EB Garamond",Georgia,serif;font-variant-numeric:tabular-nums}
+.quickTimerButtons{display:flex;gap:5px}
+.quickTimerButtons button{border:1px solid var(--gold);border-radius:999px;padding:5px 11px;background:#8b2d21;color:#f5dfa3;font:600 15px/1 "EB Garamond",Georgia,serif;cursor:pointer}
+.quickTimerButtons button:hover,.quickTimerButtons button:focus-visible{background:#a94732;color:#fff4d4}
+#quickTimer.done #quickTimerDisplay{color:#ff8c71}
+@media(max-width:520px){#quickTimer{top:auto;bottom:max(12px,env(safe-area-inset-bottom));right:12px;padding:7px 9px}}
 #shelf{position:relative;z-index:2;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.4vw,14px);min-height:0;padding:0 8px}
 .fp{flex:none;width:var(--sw);border:3px solid var(--brown);border-radius:4px 4px 2px 2px;opacity:.5;box-shadow:inset 0 0 0 3px #fdeeea66,inset -7px 0 10px #0003}
 @media(max-width:1200px){.fp:first-child,.fp:last-child{display:none}}
@@ -146,7 +153,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body><div id="pageReveal" aria-hidden="true"></div>
 <div class="fx cornL"></div><div class="fx cornR"></div><div class="fx sideL"></div><div class="fx sideR"></div>
-<div id="top"><h1 id="hud"><span></span></h1></div>
+<div id="top"><h1 id="hud"><span></span></h1></div><aside id="quickTimer" aria-label="Đồng hồ đếm ngược"><output id="quickTimerDisplay" aria-live="off">00:00</output><div class="quickTimerButtons"><button type="button" data-timer-seconds="30">30s</button><button type="button" data-timer-seconds="60">1p</button></div></aside>
 <div id="shelf"></div>
 <div id="grass"><p>Chọn một cuốn sách trên kệ</p></div>
 <div id="wrap"><div id="stage">
@@ -334,7 +341,14 @@ $("#ws").onclick=()=>{
   button.title=clip.muted?"Bật âm thanh":"Tắt âm thanh";
   button.innerHTML=clip.muted?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.6 3 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1-2.1-2.1 1.4-1.4 2.1 2.1z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm11.5 3a3.5 3.5 0 0 0-2-3.16v6.32a3.5 3.5 0 0 0 2-3.16zm-2-8.45v2.06a7 7 0 0 1 0 12.78v2.06a9 9 0 0 0 0-16.9z"/></svg>';
 }
-$("#videoSound").onclick=()=>{const clip=$("#thanksClip");clip.muted=!clip.muted;updateVideoSound()};$("#thanksClip").addEventListener("ended",()=>$("#homeBtn").classList.add("show"));
+$("#videoSound").onclick=()=>{const clip=$("#thanksClip");clip.muted=!clip.muted;updateVideoSound()};let quickTimerHandle=null,quickTimerDeadline=0;
+function startQuickTimer(seconds){
+  clearInterval(quickTimerHandle);quickTimerDeadline=Date.now()+seconds*1000;
+  const box=$("#quickTimer"),display=$("#quickTimerDisplay");box.classList.remove("done");
+  function update(){const remaining=Math.max(0,Math.ceil((quickTimerDeadline-Date.now())/1000));display.textContent=`${String(Math.floor(remaining/60)).padStart(2,"0")}:${String(remaining%60).padStart(2,"0")}`;if(remaining===0){clearInterval(quickTimerHandle);quickTimerHandle=null;box.classList.add("done")}}
+  update();quickTimerHandle=setInterval(update,200);
+}
+document.querySelectorAll("[data-timer-seconds]").forEach(button=>button.addEventListener("click",()=>startQuickTimer(+button.dataset.timerSeconds)));$("#thanksClip").addEventListener("ended",()=>$("#homeBtn").classList.add("show"));
 $("#homeBtn").onclick=()=>{
   const home=location.protocol==="file:"?new URL("./index.html",location.href):new URL("/",location.href);
   location.assign(home.href);

@@ -115,6 +115,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes logoBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 #touchStart{font:600 clamp(22px,4vw,34px) "EB Garamond",Georgia,serif;color:#f5dfa3;background:transparent;border:0;padding:12px 30px;position:relative;top:-42px;text-shadow:0 3px 8px #000,0 0 18px #000b;animation:startBlink 1s ease-in-out infinite}
 @keyframes startBlink{0%,100%{opacity:.5}50%{opacity:1}}
+#pageReveal{position:fixed;inset:0;z-index:99999;background:#fff;pointer-events:none;animation:whiteFadeIn .85s ease-out forwards}@keyframes whiteFadeIn{to{opacity:0;visibility:hidden}}
 #rules{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:16px;background:#210606d9;overflow:auto}
 #rules:not(.hidden) #rulesCard{animation:rulesZoom .48s cubic-bezier(.18,.8,.25,1) both}
 @keyframes rulesZoom{0%{opacity:0;transform:scale(.72)}75%{opacity:1;transform:scale(1.035)}100%{opacity:1;transform:scale(1)}}
@@ -126,7 +127,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #rulesText .sub{margin-left:34px}
 #startGame{display:block;margin:18px auto 0;font-size:18px}</style>
 </head>
-<body>
+<body><div id="pageReveal" aria-hidden="true"></div>
 <div class="fx cornL"></div><div class="fx cornR"></div><div class="fx sideL"></div><div class="fx sideR"></div>
 <div id="top"><h1 id="hud"><span></span></h1></div>
 <div id="shelf"></div>

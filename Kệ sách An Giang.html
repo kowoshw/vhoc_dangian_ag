@@ -261,38 +261,41 @@ function drawWheel(items){
   });
   x.beginPath();x.arc(r,r,38,0,7);x.fillStyle="#2e231d";x.fill();x.lineWidth=6;x.strokeStyle="#f5dfa3";x.stroke();
 }
-let WI=[];
+let WI=[],wheelAngle=0,wheelFrame=0,lastWheelSlice=-1,lastWheelTime=0;
+function wheelSliceAt(angle){
+  const pointer=(360-(angle%360)+360)%360;
+  return WI.findIndex(item=>pointer>=item.start&&pointer<item.end);
+}
 function openWheel(){
   WI=probs();$("#wh").textContent=`Quà bí ẩn · Vòng ${R+1}`;
   drawWheel(WI);$("#wr").innerHTML="";
-  const c=$("#wc");c.style.transition="none";c.style.transform="rotate(0deg)";
-  mode="spin";spinning=false;$("#ws").textContent="Quay";$("#ws").disabled=false;
+  const c=$("#wc");c.style.transition="none";wheelAngle=0;c.style.transform="rotate(0deg)";
+  mode="spin";spinning=false;lastWheelSlice=-1;$("#ws").textContent="Quay";$("#ws").disabled=false;
   $("#wheel").classList.add("on");
 }
+function spinWheelFrame(now){
+  if(!spinning)return;
+  if(!lastWheelTime)lastWheelTime=now;
+  const elapsed=Math.min((now-lastWheelTime)/1000,.05);lastWheelTime=now;
+  wheelAngle=(wheelAngle+240*elapsed)%360;
+  const c=$("#wc");c.style.transform=`rotate(${wheelAngle}deg)`;
+  const slice=wheelSliceAt(wheelAngle);
+  if(slice!==lastWheelSlice){if(lastWheelSlice>=0)snd("tick");lastWheelSlice=slice}
+  wheelFrame=requestAnimationFrame(spinWheelFrame);
+}
+function stopWheel(){
+  spinning=false;cancelAnimationFrame(wheelFrame);lastWheelTime=0;
+  const idx=wheelSliceAt(wheelAngle),it=WI[Math.max(0,idx)];
+  if(it.g.id!=="x2")gone.add(it.g.id);
+  snd(it.g.good?"win":"lose");
+  $("#wr").innerHTML=`<span style="color:${it.g.good?"var(--ok)":"var(--bad)"}">${it.g.good?"Hên quá! ":"Xui rồi! "}${it.g.n}</span>`;
+  mode="next";$("#ws").textContent=R===4?"Kết thúc":"Vòng tiếp theo";$("#ws").disabled=false;
+}
 $("#ws").onclick=()=>{
-  if(mode=="next"){$("#wheel").classList.remove("on");afterWheel();return}
-  if(spinning)return;spinning=true;$("#ws").disabled=true;snd("tick");
-  let rn=Math.random()*100,idx=0;
-  for(;idx<WI.length-1;idx++){if(rn<WI[idx].p)break;rn-=WI[idx].p}
-  const it=WI[idx],phi=it.start+(it.end-it.start)*(.12+.76*Math.random());
-  const rot=360*6+((360-phi)%360);
-  const c=$("#wc");c.style.transition="none";c.style.transform="rotate(0deg)";void c.offsetWidth;
-  c.style.transition="transform 5.4s cubic-bezier(.12,.7,.1,1)";c.style.transform=`rotate(${rot}deg)`;
-  let last=-1;
-  const t0=performance.now(),tick=()=>{
-    const m=new DOMMatrix(getComputedStyle(c).transform),th=((Math.atan2(m.b,m.a)*180/Math.PI)%360+360)%360,s=(360-th)%360;
-    let k=WI.findIndex(z=>s>=z.start&&s<z.end);if(k!=last){if(last>=0)snd("tick");last=k}
-    if(performance.now()-t0<5400)requestAnimationFrame(tick)};
-  requestAnimationFrame(tick);
-  setTimeout(()=>{
-    if(it.g.id!="x2")gone.add(it.g.id);
-    snd(it.g.good?"win":"lose");
-    $("#wr").innerHTML=`<span style="color:${it.g.good?"var(--ok)":"var(--bad)"}">${it.g.good?"Hên quá! ":"Xui rồi! "}${it.g.n}</span>`;
-    mode="next";spinning=false;
-    $("#ws").textContent=R==4?"Kết thúc":"Vòng tiếp theo";$("#ws").disabled=false;
-  },5500);
-};
-$("#thanksClip").addEventListener("ended",()=>$("#homeBtn").classList.add("show"));
+  if(mode==="next"){$("#wheel").classList.remove("on");afterWheel();return}
+  if(!spinning){spinning=true;lastWheelTime=0;$("#ws").textContent="Dừng";wheelFrame=requestAnimationFrame(spinWheelFrame);return}
+  stopWheel();
+};$("#thanksClip").addEventListener("ended",()=>$("#homeBtn").classList.add("show"));
 $("#homeBtn").onclick=()=>{
   const home=location.protocol==="file:"?new URL("./index.html",location.href):new URL("/",location.href);
   location.assign(home.href);

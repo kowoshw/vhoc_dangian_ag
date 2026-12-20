@@ -194,7 +194,7 @@ function shelf(){
 function openBook(b){
   if(busy)return;busy=true;snd("tick");bk=b;cur=+b.dataset.n;
   const q=Q[cur],tf=q[1].length==2,st=$("#stage"),w=$("#wrap");
-  const r=b.getBoundingClientRect(),W=Math.min(innerWidth*.97,1100),H=innerWidth<700?innerHeight*.78:Math.min(innerHeight*.82,W/1.45);
+  const r=b.getBoundingClientRect(),W=Math.min(innerWidth*.97,1100,innerHeight*.82*4/3),H=W*.75;
   const dx=r.left+r.width/2-innerWidth/2,dy=r.top+r.height/2-innerHeight/2;
   st.style.setProperty("--img",b.style.getPropertyValue("--img"));st.style.width=W+"px";st.style.height=H+"px";
   const sx=r.width/(W/2),sy=r.height/H,rot=b.matches(":hover")?0:-80;

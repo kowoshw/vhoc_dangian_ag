@@ -240,13 +240,13 @@ $("#opts").addEventListener("click",e=>{
 });
 $("#timerBtn").onclick=()=>{
   if(timerHandle||$("#timerBtn").disabled)return;
-  timerRemaining=12;$("#timerBtn").classList.add("running");$("#questionTimerDisplay").textContent="12";$("#timerBtn").textContent="Đang đếm";
+  timerRemaining=12;$("#fb").innerHTML="";$("#timerBtn").classList.add("running");$("#questionTimerDisplay").textContent="12";$("#timerBtn").textContent="Đang đếm";
   const questionStartedAt=performance.now();
   timerHandle=setInterval(()=>{
     const elapsed=(performance.now()-questionStartedAt)/1000;
     timerRemaining=Math.max(0,12-Math.floor(elapsed));
     $("#questionTimerDisplay").textContent=String(timerRemaining);paintCountdown($("#questionTimer .timer-stage"),elapsed,12);
-    if(elapsed>=12){clearInterval(timerHandle);timerHandle=null;$("#questionTimerDisplay").textContent="0";revealAnswer(-1,true)}
+    if(elapsed>=12){clearInterval(timerHandle);timerHandle=null;$("#questionTimerDisplay").textContent="0";$("#timerBtn").classList.remove("running");$("#timerBtn").disabled=false;$("#timerBtn").textContent="Bấm đếm lại";$("#fb").innerHTML="<span style=\"color:var(--bad)\">Hết giờ!</span>";paintCountdown($("#questionTimer .timer-stage"),12,12)}
   },24);};$("#close").onclick=()=>{
   const st=$("#stage"),w=$("#wrap");
   $("#zm").classList.remove("show");st.classList.remove("thumb");st.classList.add("closing");

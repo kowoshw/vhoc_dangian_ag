@@ -289,7 +289,7 @@ function drawWheel(items){
   items.forEach(it=>{
     const sw=it.p/100*2*Math.PI;
     x.beginPath();x.moveTo(r,r);x.arc(r,r,r-8,a,a+sw);x.closePath();x.fillStyle=it.g.c;x.fill();x.lineWidth=5;x.strokeStyle="#2e231d";x.stroke();
-    if(it.g.id==="x2"){x.save();x.translate(r,r);x.rotate(a+sw/2);x.fillStyle="#2a1d12";x.textAlign="center";x.textBaseline="middle";x.font='600 18px "EB Garamond",Georgia,serif';x.fillText("Nhân đôi kẹo",r*.66,0);x.restore()}else if(sw>.22){x.save();x.translate(r,r);x.rotate(a+sw/2);x.textAlign="right";x.fillStyle="#2a1d12";x.font='600 38px "EB Garamond",Georgia,serif';x.fillText(it.g.s,r-40,13);x.restore()}
+    if(it.g.id==="x2"){x.save();x.translate(r,r);x.rotate(a+sw/2);x.fillStyle="#2a1d12";x.textAlign="center";x.textBaseline="middle";const label="Nhân đôi kẹo",labelRadius=r*.66;x.font='600 38px "EB Garamond",Georgia,serif';const radialRoom=r*.76,radialScale=Math.min(1,radialRoom/x.measureText(label).width),tangentRoom=2*labelRadius*Math.sin(sw/2)-5,fontSize=Math.min(38*radialScale,Math.max(16,tangentRoom*.86));x.font=`600 ${fontSize}px "EB Garamond",Georgia,serif`;x.fillText(label,labelRadius,0);x.restore()}else if(sw>.22){x.save();x.translate(r,r);x.rotate(a+sw/2);x.textAlign="right";x.fillStyle="#2a1d12";x.font='600 38px "EB Garamond",Georgia,serif';x.fillText(it.g.s,r-40,13);x.restore()}
     it.end=(a+sw+Math.PI/2)*180/Math.PI;it.start=(a+Math.PI/2)*180/Math.PI;a+=sw;
   });
   x.beginPath();x.arc(r,r,38,0,7);x.fillStyle="#2e231d";x.fill();x.lineWidth=6;x.strokeStyle="#f5dfa3";x.stroke();

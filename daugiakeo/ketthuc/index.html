@@ -221,14 +221,14 @@ function openBook(b){
 }
 function revealAnswer(i,timedOut=false,exhausted=false){
   clearInterval(timerHandle);timerHandle=null;
-  const q=Q[cur],good=!timedOut&&!exhausted&&i===q[2];
-  document.querySelectorAll(".op").forEach(x=>{if(timedOut||exhausted||good)x.disabled=true;if(+x.dataset.i===q[2])x.classList.add("ok")});
+  const q=Q[cur],good=!timedOut&&!exhausted&&i===q[2],binaryWrong=q[1].length===2&&!timedOut&&!exhausted&&!good;
+  document.querySelectorAll(".op").forEach(x=>{if(timedOut||exhausted||good||binaryWrong)x.disabled=true;if(+x.dataset.i===q[2])x.classList.add("ok")});
   if(!timedOut&&!good&&!exhausted)document.querySelector(`.op[data-i="${i}"]`)?.classList.add("no");
   $("#timerBtn").disabled=true;$("#timerBtn").classList.remove("running");$("#questionTimerDisplay").classList.remove("running");
   snd(good?"ok":"no");
-  const answer=timedOut?`Hết giờ! Đáp án: ${q[1][q[2]]}. Trừ 5 kẹo.`:exhausted?`Đáp án đúng: ${q[1][q[2]]}. Trừ 5 kẹo.`:(good?"Đúng rồi! +10 kẹo":"Chưa đúng");
+  const answer=timedOut?"Hết giờ!":exhausted?`Đáp án đúng: ${q[1][q[2]]}. Trừ 5 kẹo.`:binaryWrong?`Sai! Đáp án đúng: ${q[1][q[2]]}. Trừ 5 kẹo.`:(good?"Đúng rồi! +10 kẹo":"Chưa đúng");
   $("#fb").innerHTML=`<span style="color:var(--${good?"ok":"bad"})">${answer}</span>`+(q[3]?`<small>${q[3]}</small>`:"");
-  if(timedOut||exhausted||good)$("#close").hidden=false;
+  if(timedOut||exhausted||good||binaryWrong)$("#close").hidden=false;
 }
 $("#opts").addEventListener("click",e=>{
   const b=e.target.closest(".op");if(!b||b.disabled)return;

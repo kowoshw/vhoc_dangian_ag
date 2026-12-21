@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #hud{margin:0;display:flex;justify-content:center;font-weight:400}
 #hud span{display:block;border:solid transparent;border-width:20px 30px;border-image:var(--khung) 90 fill/20px 30px stretch;padding:0 6px;font:400 clamp(22px,5vw,32px)/1.2 "Instrument Serif",Georgia,serif;color:var(--gold)}
 #shelf{position:relative;z-index:2;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.4vw,14px);min-height:0;padding:0 8px;overflow:visible}
-.fp{position:relative;z-index:1;flex:none;border:3px solid var(--brown);border-radius:5px 5px 2px 2px;opacity:.76;box-shadow:inset 0 0 0 3px #fdeeea66,inset -7px 0 10px #0003,0 5px 11px #0004;transform:rotate(var(--tilt,0deg));transform-origin:bottom center;transition:transform .42s cubic-bezier(.2,.8,.2,1),filter .3s}
+.fp{position:relative;z-index:1;flex:none;border:3px solid var(--brown);border-radius:5px 5px 2px 2px;opacity:.68;box-shadow:inset 0 0 0 3px #fdeeea66,inset -7px 0 10px #0003,0 5px 11px #0004;transform:rotate(var(--tilt,0deg));transform-origin:bottom center;transition:transform .42s cubic-bezier(.2,.8,.2,1),filter .3s}
 .fp:hover{z-index:6;transform:rotate(0deg);filter:brightness(1.1)}}
 .bk{position:relative;z-index:2;flex:none;display:block;width:var(--sw);height:calc(min(50vh,420px)*var(--k,1));padding:0;border:0;background:none;perspective:1100px;transform:rotate(var(--tilt,0deg));transform-origin:bottom center;transition:width .55s cubic-bezier(.3,.8,.3,1),transform .42s cubic-bezier(.2,.8,.2,1)}
 .bk:not(.used):hover,.bk:not(.used):focus-visible{z-index:7;width:var(--cw)}
@@ -185,10 +185,10 @@ function snd(k){if(k==="tick"){try{AC=AC||new(window.AudioContext||window.webkit
 function draw(){$("#hud span").textContent=R<5?`Vòng ${R+1}/5`:"Kết thúc trò chơi"}
 function shelf(){
   const s=$("#shelf");s.innerHTML="";
-  const sw=Math.min(112,Math.max(66,innerWidth*.18)),gap=Math.min(14,Math.max(6,innerWidth*.014)),fw=Math.min(52,Math.max(26,innerWidth*.047));
-  const extras=Math.max(2,Math.floor((innerWidth-16-4*sw-3*gap)/(fw+gap))),leftCount=Math.ceil(extras/2),rightCount=extras-leftCount,tilts=[-9,7,-6,10,-8,5,-11,8,-4,6];
+  const sw=Math.min(112,Math.max(66,innerWidth*.18)),gap=Math.min(14,Math.max(6,innerWidth*.014)),fw=Math.min(62,Math.max(30,innerWidth*.055));
+  const extras=Math.min(8,Math.max(2,Math.floor((innerWidth-16-4*sw-3*gap)/(fw+gap)))),leftCount=Math.ceil(extras/2),rightCount=extras-leftCount,tilts=[-9,7,-6,10,-8,5,-11,8,-4,6];
   let fillerIndex=0;
-  const fill=()=>{const i=fillerIndex++,d=document.createElement("div");d.className="fp";d.style.width=fw+"px";d.style.height=(55+(i*17)%38)+"%";d.style.background=COL[i%COL.length];d.style.setProperty("--tilt",tilts[i%tilts.length]+"deg");d.setAttribute("aria-hidden","true");return d};
+  const fill=()=>{const i=fillerIndex++,d=document.createElement("div");d.className="fp";d.style.width=fw+"px";d.style.height=(26+(i*11)%17)+"%";d.style.background=COL[i%COL.length];d.style.setProperty("--tilt",tilts[i%tilts.length]+"deg");d.setAttribute("aria-hidden","true");return d};
   for(let j=0;j<leftCount;j++)s.append(fill());
   for(let j=0;j<4;j++){
     const n=R*4+j,b=document.createElement("button");

@@ -186,18 +186,18 @@ function shelf(){
   const s=$("#shelf");s.innerHTML="";
   const sw=Math.min(112,Math.max(66,innerWidth*.18)),gap=Math.min(8,Math.max(5,innerWidth*.007)),fw=Math.min(42,Math.max(30,innerWidth*.038));
   const sideCount=Math.min(6,Math.max(2,Math.floor((innerWidth-16-4*sw-3*gap)/(2*(fw+gap)))));
-  const fill=h=>{const d=document.createElement("div");d.className="fp";d.style.width=fw+"px";d.style.height=h+"%";d.style.background=COL[h%7];return d};
+  const fill=(h,k)=>{const d=document.createElement("div");d.className="fp";d.style.width=Math.round(fw*k)+"px";d.style.height=h+"%";d.style.background=COL[h%7];return d};
   const leftHeights=[78,64,76,62,74,60],rightHeights=[70,58,72,56,68,54];
-  for(let j=0;j<sideCount;j++)s.append(fill(leftHeights[j]));
+  for(let j=0;j<sideCount;j++)s.append(fill(leftHeights[j],[.76,1.22,.88,1.12,.82,1.04][j]));
   for(let j=0;j<4;j++){
     const n=R*4+j,b=document.createElement("button");
-    b.className="bk";b.dataset.n=n;b.style.setProperty("--k",KH[R][j]);b.style.setProperty("--img","url("+IMG[n]+")");
+    b.className="bk";b.dataset.n=n;b.style.setProperty("--sw",Math.round(sw*[.82,.96,1.12,.88][j])+"px");b.style.setProperty("--k",KH[R][j]);b.style.setProperty("--img","url("+IMG[n]+")");
     b.setAttribute("aria-label",NM[n]+", câu "+(n+1));
     const lg=NM[n].length>16?" long":"";
     b.innerHTML=`<span class="bi"><span class="sp"><span class="tt${lg}">${NM[n]}</span></span><span class="fc"><span class="ft">${NM[n]}</span></span></span>`;
     b.onclick=()=>openBook(b);s.append(b);
   }
-  for(let j=0;j<sideCount;j++)s.append(fill(rightHeights[j]));
+  for(let j=0;j<sideCount;j++)s.append(fill(rightHeights[j],[1.18,.8,1.08,.74,1.14,.9][j]));
   draw();
 }function paintCountdown(stage,elapsed,total){if(!stage)return;const value=elapsed>=total?0:total-Math.floor(elapsed);stage.querySelectorAll(".timer-number").forEach(n=>n.textContent=String(value));const circle=stage.querySelector(".timer-circle"),light=stage.querySelector(".timer-number.light"),dark=stage.querySelector(".timer-number.dark"),bg="#FFFFFF",ink="#2C1C16";if(elapsed>=total){circle.style.background=ink;light.style.backgroundImage=`linear-gradient(${bg},${bg})`;dark.style.backgroundImage="linear-gradient(transparent,transparent)";return}const k=Math.floor(elapsed),p=elapsed-k,a=(p*360).toFixed(2)+"deg",mode=k%2===0?"erase":"fill";function grad(present,absent){return mode==="fill"?`conic-gradient(${present} ${a},${absent} 0)`:`conic-gradient(${absent} ${a},${present} 0)`}circle.style.background=grad(ink,"transparent");light.style.backgroundImage=grad(bg,"transparent");dark.style.backgroundImage=grad("transparent",ink)}
 function openBook(b){
